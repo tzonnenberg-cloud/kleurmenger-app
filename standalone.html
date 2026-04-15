@@ -3,303 +3,495 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KleurLab - Green Design Zone.college</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- React & Dependencies -->
-    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        zone: {
-                            green: {
-                                dark: '#2E5A27',
-                                light: '#8BB350',
-                            },
-                            accent: '#D4A373',
-                            bg: '#F8FAF7',
-                            card: '#FFFFFF',
-                            text: '#1D311A',
-                        },
-                        red: { custom: '#E63946' },
-                        blue: { custom: '#457B9D' },
-                        yellow: { custom: '#FFB703' },
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                }
-            }
-        }
-    </script>
-
+    <title>Green Design | Color Master Studio</title>
     <style>
-        body {
-            background-color: #F8FAF7;
-            color: #1D311A;
-            font-family: 'Inter', sans-serif;
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+        :root {
+            --primary: #007a33;
+            --primary-light: #8dc63f;
+            --accent: #e9f5db;
+            --dark: #1a1c19;
+            --glass: rgba(255, 255, 255, 0.85);
+            --border: rgba(255, 255, 255, 0.3);
+            --shadow: 0 20px 40px rgba(0,0,0,0.08);
         }
-        .bento-card {
-            background: white;
-            border-radius: 24px;
-            padding: 24px;
-            border: 1px solid rgba(46, 90, 39, 0.1);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            /* Subtiele organische achtergrond */
+            background: radial-gradient(circle at top left, #e0eadd 0%, #f7f9f6 50%, #d8e5d3 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Glazen container */
+        .app-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 40px;
+            width: 95%;
+            max-width: 500px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            margin: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* De Tuin Progress */
+        .garden-rail {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .pot-slot {
+            width: 65px;
+            height: 65px;
+            background: rgba(0,0,0,0.03);
+            border-radius: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8rem;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            filter: grayscale(1) opacity(0.2);
+            border: 1px dashed rgba(0,0,0,0.1);
+        }
+
+        .pot-slot.active {
+            filter: grayscale(0) opacity(1);
+            background: var(--white);
+            box-shadow: 0 10px 20px rgba(141, 198, 63, 0.2);
+            border: 1px solid var(--primary-light);
+            transform: translateY(-5px) scale(1.1);
+        }
+
+        /* Color Display Section */
+        .canvas-section {
+            background: #fff;
+            border-radius: 30px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+        }
+
+        .color-preview {
             display: flex;
             flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
         }
-        .card-label {
-            font-size: 11px;
+
+        .circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 6px solid #f9f9f9;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: background-color 0.3s ease;
+        }
+
+        .label-small {
+            font-size: 0.7rem;
+            font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 1px;
-            color: #8BB350;
-            margin-bottom: 12px;
-            font-weight: 700;
+            color: #aaa;
         }
+
+        /* Modern Sliders */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .slider-wrapper {
+            position: relative;
+        }
+
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding: 0 5px;
+        }
+
         input[type=range] {
             -webkit-appearance: none;
             width: 100%;
-            height: 8px;
-            border-radius: 4px;
-            background: #E0E7DE;
+            height: 12px;
+            border-radius: 10px;
+            background: #eee;
+            outline: none;
+            transition: background 0.3s;
         }
+
+        #r-slider { background: linear-gradient(to right, #f0f0f0, #ff5f5f); }
+        #y-slider { background: linear-gradient(to right, #f0f0f0, #ffdf5f); }
+        #b-slider { background: linear-gradient(to right, #f0f0f0, #5f9fff); }
+
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 18px;
-            height: 18px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
-            background: white;
+            background: #fff;
+            border: 1px solid #ddd;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.15);
             cursor: pointer;
-            border: 3px solid currentColor;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: 0.2s;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Buttons */
+        .action-group {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 15px;
+            margin-top: 35px;
+        }
+
+        button {
+            border: none;
+            border-radius: 20px;
+            padding: 18px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary {
+            background: #f0f2f0;
+            color: #555;
+        }
+
+        .btn-secondary:hover { background: #e5e8e5; }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 10px 20px rgba(0, 122, 51, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #00662b;
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(0, 122, 51, 0.3);
+        }
+
+        /* Feedback Area */
+        #hint-display {
+            text-align: center;
+            font-size: 0.9rem;
+            height: 20px;
+            margin-top: 15px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* Modal / Overlay */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(26, 28, 25, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 40px;
+            padding: 45px;
+            width: 85%;
+            max-width: 400px;
+            text-align: center;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .acc-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 15px 0;
+            letter-spacing: -2px;
+        }
+
+        .modal h2 { margin: 0; font-weight: 800; }
+        .modal p { color: #666; line-height: 1.6; margin-bottom: 25px; }
+
+        /* Plant name Badge */
+        .plant-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
         }
     </style>
 </head>
 <body>
-    <div id="root"></div>
 
-    <script type="text/babel">
-        const { useState, useEffect, useCallback } = React;
-        const { motion, AnimatePresence } = FramerMotion;
+    <div class="app-card">
+        <header>
+            <h1>Master Mixer</h1>
+            <div class="subtitle">Green Design Edition</div>
+        </header>
 
-        // --- Color Utils ---
-        function rybToRgb(r, y, b) {
-            let r0 = r / 255, y0 = y / 255, b0 = b / 255;
-            const f000 = [1, 1, 1], f100 = [1, 0, 0], f010 = [1, 1, 0], f001 = [0, 0, 1];
-            const f110 = [1, 0.5, 0], f011 = [0, 0.5, 0], f101 = [0.5, 0, 0.5], f111 = [0.2, 0.2, 0.2];
-            const rgb = [0, 0, 0];
-            for (let i = 0; i < 3; i++) {
-                rgb[i] = f000[i] * (1 - r0) * (1 - y0) * (1 - b0) +
-                         f100[i] * r0 * (1 - y0) * (1 - b0) +
-                         f010[i] * (1 - r0) * y0 * (1 - b0) +
-                         f001[i] * (1 - r0) * (1 - y0) * b0 +
-                         f110[i] * r0 * y0 * (1 - b0) +
-                         f011[i] * (1 - r0) * y0 * b0 +
-                         f101[i] * r0 * (1 - y0) * b0 +
-                         f111[i] * r0 * y0 * b0;
-            }
-            return [Math.round(rgb[0] * 255), Math.round(rgb[1] * 255), Math.round(rgb[2] * 255)];
-        }
+        <div class="garden-rail" id="garden">
+            <div class="pot-slot" id="pot-1">🌻</div>
+            <div class="pot-slot" id="pot-2">🌻</div>
+            <div class="pot-slot" id="pot-3">🌻</div>
+        </div>
 
-        function rgbToHex(r, g, b) {
-            return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-        }
+        <div style="text-align: center;">
+            <div class="plant-badge" id="plant-name">Laden...</div>
+        </div>
 
-        function calculateAccuracy(ryb1, ryb2) {
-            const dist = Math.sqrt(Math.pow(ryb1[0] - ryb2[0], 2) + Math.pow(ryb1[1] - ryb2[1], 2) + Math.pow(ryb1[2] - ryb2[2], 2));
-            const maxDist = Math.sqrt(255 * 255 * 3);
-            return Math.max(0, Math.round((1 - dist / maxDist) * 100));
-        }
-
-        // --- Components ---
-        const Icon = ({ name, className }) => {
-            useEffect(() => { lucide.createIcons(); }, [name]);
-            return <i data-lucide={name} className={className}></i>;
-        };
-
-        const App = () => {
-            const [targetRYB, setTargetRYB] = useState([0, 0, 0]);
-            const [currentRYB, setCurrentRYB] = useState([128, 128, 128]);
-            const [startTime, setStartTime] = useState(0);
-            const [hintsUsed, setHintsUsed] = useState(0);
-            const [streak, setStreak] = useState(0);
-            const [gameState, setGameState] = useState('playing');
-            const [lastScore, setLastScore] = useState(null);
-            const [hintText, setHintText] = useState(null);
-
-            const generateRandomColor = useCallback(() => {
-                return [Math.floor(Math.random() * 200) + 25, Math.floor(Math.random() * 200) + 25, Math.floor(Math.random() * 200) + 25];
-            }, []);
-
-            const startNewRound = useCallback(() => {
-                setTargetRYB(generateRandomColor());
-                setCurrentRYB([128, 128, 128]);
-                setStartTime(Date.now());
-                setHintsUsed(0);
-                setGameState('playing');
-                setLastScore(null);
-                setHintText(null);
-            }, [generateRandomColor]);
-
-            useEffect(() => { startNewRound(); }, [startNewRound]);
-
-            const handleCheck = () => {
-                const accuracy = calculateAccuracy(currentRYB, targetRYB);
-                const speedSeconds = Math.floor((Date.now() - startTime) / 1000);
-                const score = { accuracy, speed: speedSeconds, hints: hintsUsed };
-                setLastScore(score);
-                setGameState('result');
-                if (accuracy >= 90) {
-                    const newStreak = streak + 1;
-                    setStreak(newStreak);
-                    if (newStreak === 3) {
-                        setGameState('medal');
-                        confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 }, colors: ['#2E5A27', '#D4A373', '#8BB350'] });
-                    }
-                } else { setStreak(0); }
-            };
-
-            const handleHint = () => {
-                setHintsUsed(h => h + 1);
-                const diffs = [{ name: 'Rood', diff: targetRYB[0] - currentRYB[0] }, { name: 'Geel', diff: targetRYB[1] - currentRYB[1] }, { name: 'Blauw', diff: targetRYB[2] - currentRYB[2] }];
-                const biggest = diffs.reduce((prev, curr) => Math.abs(curr.diff) > Math.abs(prev.diff) ? curr : prev);
-                if (Math.abs(biggest.diff) < 15) setHintText("Je bent er bijna! Maak hele kleine aanpassingen.");
-                else if (biggest.diff > 0) setHintText(`Voeg meer ${biggest.name} toe.`);
-                else setHintText(`Gebruik minder ${biggest.name}.`);
-                setTimeout(() => setHintText(null), 3000);
-            };
-
-            const targetRGB = rybToRgb(...targetRYB);
-            const currentRGB = rybToRgb(...currentRYB);
-
-            return (
-                <div className="min-h-screen flex flex-col p-4 md:p-8 max-w-[1024px] mx-auto gap-6">
-                    <header className="flex justify-between items-center">
-                        <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 md:w-12 md:h-12 bg-zone-green-dark rounded-xl flex items-center justify-center text-white font-bold text-xl md:text-2xl">Z</div>
-                            <div className="flex flex-col">
-                                <h1 className="text-xl md:text-2xl font-bold text-zone-green-dark tracking-tight leading-none">KleurLab</h1>
-                                <p className="text-[10px] md:text-xs font-semibold text-zone-green-light uppercase tracking-wide mt-1">Green Design | Zone.college</p>
-                            </div>
-                        </div>
-                        <div className="bg-zone-green-light text-white px-3 py-1 rounded-full text-[10px] md:text-xs font-bold">RONDE {streak + 1} / 3</div>
-                    </header>
-
-                    <main className="grid grid-cols-1 md:grid-cols-[1fr_1fr_300px] md:grid-rows-[240px_1fr] gap-5 flex-1">
-                        <div className="bento-card">
-                            <div className="card-label">DE DOELKLEUR</div>
-                            <div className="flex-1 rounded-2xl w-full flex items-end p-4 shadow-inner transition-colors duration-500" style={{ backgroundColor: rgbToHex(...targetRGB) }}>
-                                <span className="bg-white/90 px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm">Doelkleur</span>
-                            </div>
-                        </div>
-
-                        <div className="bento-card">
-                            <div className="card-label">JOUW MENGSEL</div>
-                            <div className="flex-1 rounded-2xl w-full flex items-end p-4 shadow-inner transition-colors duration-500" style={{ backgroundColor: rgbToHex(...currentRGB) }}>
-                                <span className="bg-white/90 px-2.5 py-1 rounded-lg text-xs font-bold shadow-sm">Huidige Mix</span>
-                            </div>
-                        </div>
-
-                        <div className="bento-card md:row-span-2">
-                            <div className="card-label">PRESTATIES</div>
-                            <div className="space-y-0">
-                                <div className="flex justify-between py-3 border-b border-gray-100 last:border-0">
-                                    <span className="text-sm text-slate-600">Nauwkeurigheid</span>
-                                    <span className="text-sm font-bold text-zone-green-dark">{lastScore ? `${lastScore.accuracy}%` : '--'}</span>
-                                </div>
-                                <div className="flex justify-between py-3 border-b border-gray-100 last:border-0">
-                                    <span className="text-sm text-slate-600">Snelheid</span>
-                                    <span className="text-sm font-bold text-zone-green-dark">{lastScore ? `${lastScore.speed}s` : '--'}</span>
-                                </div>
-                                <div className="flex justify-between py-3 border-b border-gray-100 last:border-0">
-                                    <span className="text-sm text-slate-600">Hints Gebruikt</span>
-                                    <span className="text-sm font-bold text-zone-green-dark">{hintsUsed}</span>
-                                </div>
-                            </div>
-
-                            <div className="my-6">
-                                <div className="card-label">HINT</div>
-                                <div className="bg-[#F1F4F0] p-4 rounded-xl text-sm leading-relaxed border-l-4 border-zone-accent min-h-[80px] flex items-center italic text-slate-600">
-                                    {hintText || "Gebruik de hint-knop voor een tip richting de goede kleur."}
-                                </div>
-                            </div>
-
-                            <div className="card-label">MEDAILLE VOORTGANG</div>
-                            <div className="flex gap-2.5 justify-center mt-2">
-                                {[1, 2, 3].map(i => (
-                                    <div key={i} className={`w-10 h-10 rounded-full flex items-center justify-center text-xl transition-all duration-300 border-2 ${streak >= i ? 'border-zone-accent bg-[#FFF8F0] shadow-sm' : 'border-dashed border-[#DDE3DB] text-slate-300'}`}>
-                                        {streak >= i ? '🌿' : '?'}
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="flex gap-3 mt-auto pt-8">
-                                <button onClick={handleHint} disabled={gameState !== 'playing'} className="flex-1 py-4 rounded-xl bg-zone-accent text-white font-bold text-sm hover:opacity-90 transition-all disabled:opacity-50 uppercase tracking-wider">TIP</button>
-                                <button onClick={handleCheck} disabled={gameState !== 'playing'} className="flex-[2] py-4 rounded-xl bg-zone-green-dark text-white font-bold text-sm hover:opacity-90 transition-all disabled:opacity-50 uppercase tracking-wider shadow-lg">CONTROLEER</button>
-                            </div>
-                        </div>
-
-                        <div className="bento-card md:col-span-2">
-                            <div className="card-label">MENGPANEEL (RYB MODEL)</div>
-                            <div className="flex flex-col justify-center gap-5 flex-1">
-                                <Slider label="Rood" value={currentRYB[0]} color="#E63946" onChange={v => setCurrentRYB([v, currentRYB[1], currentRYB[2]])} disabled={gameState !== 'playing'} />
-                                <Slider label="Blauw" value={currentRYB[2]} color="#457B9D" onChange={v => setCurrentRYB([currentRYB[0], currentRYB[1], v])} disabled={gameState !== 'playing'} />
-                                <Slider label="Geel" value={currentRYB[1]} color="#FFB703" onChange={v => setCurrentRYB([currentRYB[0], v, currentRYB[2]])} disabled={gameState !== 'playing'} />
-                            </div>
-                        </div>
-                    </main>
-
-                    <footer className="text-center text-slate-400 text-[10px] uppercase tracking-widest font-bold pb-4">
-                        &copy; 2026 Zone.college | KleurLab Green Design
-                    </footer>
-
-                    <AnimatePresence>
-                        {gameState === 'result' && lastScore && (
-                            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                                <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="bg-white rounded-[32px] p-10 max-w-md w-full shadow-2xl text-center space-y-8">
-                                    <div className="space-y-2">
-                                        <h2 className="text-3xl font-bold text-zone-green-dark">{lastScore.accuracy >= 90 ? 'Geweldig!' : 'Nog even oefenen'}</h2>
-                                        <p className="text-slate-500">{lastScore.accuracy >= 90 ? 'Je hebt de kleur bijna perfect gemengd.' : 'Probeer de sliders aan te passen voor een betere match.'}</p>
-                                    </div>
-                                    <div className="grid grid-cols-3 gap-4">
-                                        <div className="bg-slate-50 p-4 rounded-2xl"><p className="text-[10px] font-bold uppercase text-slate-400 mb-1">Nauwkeurig</p><p className="text-lg font-bold text-zone-green-dark">{lastScore.accuracy}%</p></div>
-                                        <div className="bg-slate-50 p-4 rounded-2xl"><p className="text-[10px] font-bold uppercase text-slate-400 mb-1">Tijd</p><p className="text-lg font-bold text-zone-green-dark">{lastScore.speed}s</p></div>
-                                        <div className="bg-slate-50 p-4 rounded-2xl"><p className="text-[10px] font-bold uppercase text-slate-400 mb-1">Hints</p><p className="text-lg font-bold text-zone-green-dark">{lastScore.hints}</p></div>
-                                    </div>
-                                    <button onClick={lastScore.accuracy >= 90 ? startNewRound : () => setGameState('playing')} className="w-full py-4 px-6 rounded-2xl bg-zone-green-dark text-white font-bold text-lg shadow-lg">
-                                        {lastScore.accuracy >= 90 ? 'Volgende Ronde' : 'Probeer Opnieuw'}
-                                    </button>
-                                </motion.div>
-                            </motion.div>
-                        )}
-                    </AnimatePresence>
-                </div>
-            );
-        };
-
-        const Slider = ({ label, value, color, onChange, disabled }) => (
-            <div className="grid grid-cols-[80px_1fr_40px] items-center gap-4">
-                <label className="text-sm font-semibold">{label}</label>
-                <input type="range" min="0" max="255" value={value} style={{ color }} onChange={e => onChange(parseInt(e.target.value))} disabled={disabled} />
-                <span className="text-sm font-bold text-zone-green-dark text-right">{value}</span>
+        <div class="canvas-section">
+            <div class="color-preview">
+                <div class="circle" id="target-circle"></div>
+                <div class="label-small">Target</div>
             </div>
-        );
+            <div style="color: #ddd; font-weight: 300; font-size: 1.5rem;">vs</div>
+            <div class="color-preview">
+                <div class="circle" id="user-circle"></div>
+                <div class="label-small">Jouw Mix</div>
+            </div>
+        </div>
 
-        const root = ReactDOM.createRoot(document.getElementById('root'));
-        root.render(<App />);
+        <div class="controls">
+            <div class="slider-wrapper">
+                <div class="slider-header">
+                    <span>Rood</span>
+                    <span id="val-r">255</span>
+                </div>
+                <input type="range" id="r-slider" min="0" max="255" value="255">
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-header">
+                    <span>Geel</span>
+                    <span id="val-y">255</span>
+                </div>
+                <input type="range" id="y-slider" min="0" max="255" value="255">
+            </div>
+            <div class="slider-wrapper">
+                <div class="slider-header">
+                    <span>Blauw</span>
+                    <span id="val-b">255</span>
+                </div>
+                <input type="range" id="b-slider" min="0" max="255" value="255">
+            </div>
+        </div>
+
+        <div id="hint-display"></div>
+
+        <div class="action-group">
+            <button class="btn-secondary" onclick="provideHint()">Analyse</button>
+            <button class="btn-primary" onclick="evaluateMix()">Check Match</button>
+        </div>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div class="overlay" id="overlay">
+        <div class="modal">
+            <span id="modal-icon" style="font-size: 4rem;">🌱</span>
+            <h2 id="modal-title">Resultaat</h2>
+            <div class="acc-number" id="modal-acc">0%</div>
+            <p id="modal-desc"></p>
+            <button class="btn-primary" style="width: 100%;" onclick="closeModal()">Doorgaan</button>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * Additieve RYB Logica
+         */
+        function rybToRgb(r, y, b) {
+            r /= 255; y /= 255; b /= 255;
+            const cu = [
+                [0,0,0], [1,0,0.1], [1,1,0], [1,0.5,0],
+                [0.1,0.3,1], [0.6,0,0.8], [0.2,0.9,0.4], [1,1,1]
+            ];
+            const i = (v1, v2, t) => v1 + t * (v2 - v1);
+            const calc = (idx) => {
+                const i00 = i(cu[0][idx], cu[1][idx], r), i01 = i(cu[4][idx], cu[5][idx], r),
+                      i10 = i(cu[2][idx], cu[3][idx], r), i11 = i(cu[6][idx], cu[7][idx], r);
+                return i(i(i00, i10, y), i(i01, i11, y), b);
+            };
+            return `rgb(${Math.round(calc(0)*255)}, ${Math.round(calc(1)*255)}, ${Math.round(calc(2)*255)})`;
+        }
+
+        const plants = [
+            {name: "Olijfgroen (Massa)", r: 128, y: 160, b: 60},
+            {name: "Salie (Bladverf)", r: 160, y: 190, b: 170},
+            {name: "Eucalyptus (Zilver)", r: 180, y: 210, b: 220},
+            {name: "Oud-roze (Roos)", r: 220, y: 140, b: 160},
+            {name: "Okergeel (Herfst)", r: 210, y: 190, b: 40},
+            {name: "Mauve (Najaar)", r: 170, y: 130, b: 190},
+            {name: "Khaki (Stengel)", r: 180, y: 170, b: 120},
+            {name: "Leigrijs (Bestrating)", r: 110, y: 120, b: 130},
+            {name: "Zalmroze (Bloesem)", r: 255, y: 180, b: 140},
+            {name: "Denne-naald (Donker)", r: 40, y: 90, b: 70},
+            {name: "Terracotta (Mat)", r: 190, y: 110, b: 60},
+            {name: "Hortensia (Zachtblauw)", r: 150, y: 170, b: 255},
+            {name: "Mosgroen (Diep)", r: 70, y: 130, b: 50},
+            {name: "Perzik (Detailkleur)", r: 255, y: 210, b: 160},
+            {name: "Sering (Lichtpaars)", r: 200, y: 180, b: 240}
+        ];
+
+        let available = [];
+        let current = {};
+        let streak = 0;
+
+        function init() {
+            if (available.length === 0) available = [...plants];
+            const idx = Math.floor(Math.random() * available.length);
+            current = available.splice(idx, 1)[0];
+
+            document.getElementById('plant-name').innerText = current.name;
+            document.getElementById('target-circle').style.backgroundColor = rybToRgb(current.r, current.y, current.b);
+            
+            // Startpositie: Wit
+            document.getElementById('r-slider').value = 255;
+            document.getElementById('y-slider').value = 255;
+            document.getElementById('b-slider').value = 255;
+            document.getElementById('hint-display').innerText = "";
+            update();
+        }
+
+        function update() {
+            const r = document.getElementById('r-slider').value;
+            const y = document.getElementById('y-slider').value;
+            const b = document.getElementById('b-slider').value;
+            document.getElementById('val-r').innerText = r;
+            document.getElementById('val-y').innerText = y;
+            document.getElementById('val-b').innerText = b;
+            document.getElementById('user-circle').style.backgroundColor = rybToRgb(r, y, b);
+        }
+
+        function provideHint() {
+            const r = document.getElementById('r-slider').value;
+            const y = document.getElementById('y-slider').value;
+            const b = document.getElementById('b-slider').value;
+            
+            const dR = current.r - r, dY = current.y - y, dB = current.b - b;
+            const max = Math.max(Math.abs(dR), Math.abs(dY), Math.abs(dB));
+
+            let msg = "";
+            if (max === Math.abs(dR)) msg = dR > 0 ? "Meer Rood nodig" : "Te veel Rood";
+            else if (max === Math.abs(dY)) msg = dY > 0 ? "Voeg Geel toe" : "Minder Geel";
+            else msg = dB > 0 ? "Blauw toevoegen" : "Te veel Blauw";
+            
+            document.getElementById('hint-display').innerText = "💡 " + msg;
+        }
+
+        function evaluateMix() {
+            const r = document.getElementById('r-slider').value;
+            const y = document.getElementById('y-slider').value;
+            const b = document.getElementById('b-slider').value;
+
+            const diff = (Math.abs(current.r - r) + Math.abs(current.y - y) + Math.abs(current.b - b)) / 7.65;
+            const acc = Math.round(100 - diff);
+
+            const overlay = document.getElementById('overlay');
+            const accDisp = document.getElementById('modal-acc');
+            const desc = document.getElementById('modal-desc');
+            const icon = document.getElementById('modal-icon');
+
+            accDisp.innerText = acc + "%";
+
+            if (acc >= 90) {
+                streak++;
+                icon.innerText = "🌸";
+                desc.innerText = "Geweldig! Je hebt een scherp oog voor natuurlijke kleurnuances.";
+            } else {
+                streak = Math.max(0, streak - 1);
+                icon.innerText = "🥀";
+                desc.innerText = "Niet accuraat genoeg voor een top-ontwerp. Je verliest een plantje.";
+            }
+
+            updateGarden();
+
+            if (streak === 3) {
+                document.getElementById('modal-title').innerText = "COLOR MASTER";
+                icon.innerText = "🏅";
+                desc.innerHTML = "Gefeliciteerd! Je hebt 3 complexe kleuren op rij beheerst.<br>Je wint de gouden medaille!";
+                streak = 0;
+            }
+
+            overlay.style.display = "flex";
+        }
+
+        function updateGarden() {
+            for (let i = 1; i <= 3; i++) {
+                const pot = document.getElementById('pot-' + i);
+                pot.className = i <= streak ? 'pot-slot active' : 'pot-slot';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').style.display = "none";
+            init();
+        }
+
+        document.querySelectorAll('input').forEach(i => i.oninput = update);
+        window.onload = init;
     </script>
 </body>
 </html>
